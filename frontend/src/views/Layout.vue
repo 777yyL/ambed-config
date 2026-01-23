@@ -12,6 +12,7 @@
         class="layout-menu"
       >
         <el-menu-item index="/reservation-logs">预约操作记录</el-menu-item>
+        <el-menu-item index="/reminder-list">超期提醒查询</el-menu-item>
         <el-menu-item index="/system-config">系统配置管理</el-menu-item>
       </el-menu>
     </el-header>

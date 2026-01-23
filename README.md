@@ -82,64 +82,121 @@ ambed-config/
 | overdue_remind_content | text | - | 超期提醒内容 |
 | update_time | timestamptz | CURRENT_TIMESTAMP | 更新时间 |
 
+### 3. 超期提醒表 (reminder)
+
+| 字段 | 类型 | 默认值 | 说明 |
+|------|------|--------|------|
+| reminder_id | varchar(50) | - | 提醒ID（主键） |
+| reservation_id | varchar(50) | - | 预约ID |
+| type | varchar(50) | - | 提醒类型（提前提醒/到时提醒/超期提醒） |
+| message | text | - | 提醒消息内容 |
+| target_user_id | varchar(50) | - | 目标用户ID |
+| target_user_name | varchar(100) | - | 目标用户姓名 |
+| remind_time | timestamp | - | 提醒时间 |
+| reminded | boolean | false | 是否已提醒 |
+| created_time | timestamptz | CURRENT_TIMESTAMP | 创建时间 |
+| updated_time | timestamptz | CURRENT_TIMESTAMP | 更新时间 |
+
 ## 快速开始
 
-### 前置条件
+### 开发模式（前后端分离）
+
+**适用场景**：开发调试阶段
+
+#### 前置条件
 - JDK 11+
 - Node.js 16+
 - PostgreSQL 11+
 - Maven 3.6+
 
-### 数据库初始化
+#### 数据库初始化
 
 1. 创建数据库：
 ```sql
 CREATE DATABASE ambed_db;
 ```
 
-2. 创建表结构（参考需求说明中的SQL）
+2. 执行初始化脚本：
+```bash
+psql -U postgres -d ambed_db -f sql/init.sql
+```
 
-### 后端启动
+#### 启动后端
 
-1. 进入后端目录：
 ```bash
 cd backend
-```
-
-2. 修改数据库配置（`src/main/resources/application.yml`）：
-```yaml
-spring:
-  datasource:
-    url: jdbc:postgresql://localhost:5432/ambed_db
-    username: your_username
-    password: your_password
-```
-
-3. 启动后端服务：
-```bash
 mvn spring-boot:run
 ```
 
-4. 访问Swagger文档：http://localhost:8080/api/swagger-ui.html
+后端API：`http://localhost:8080/api/*`
 
-### 前端启动
+#### 启动前端
 
-1. 进入前端目录：
 ```bash
 cd frontend
-```
-
-2. 安装依赖：
-```bash
 npm install
-```
-
-3. 启动开发服务器：
-```bash
 npm run dev
 ```
 
-4. 访问应用：http://localhost:3000
+前端地址：`http://localhost:3000`
+
+---
+
+### 生产模式（合并部署）⭐
+
+**适用场景**：生产环境、单一部署包
+
+#### 一键打包部署
+
+**Windows**:
+```bash
+build.bat
+```
+
+**Linux/Mac**:
+```bash
+chmod +x build.sh
+./build.sh
+```
+
+#### 手动打包
+
+如果需要手动操作，请参考 [部署指南](DEPLOYMENT.md)
+
+#### 运行JAR包
+
+```bash
+java -jar backend/target/ambed-config-1.0.0.jar
+```
+
+访问地址：`http://localhost:8080`
+
+#### 部署优势
+
+- ✅ 单一JAR包，简化部署
+- ✅ 前后端统一端口，减少配置
+- ✅ 支持传统服务器部署
+- ✅ 支持Docker容器化部署
+
+---
+
+## 数据库初始化
+
+### 创建数据库
+
+```sql
+CREATE DATABASE ambed_db;
+```
+
+### 执行初始化脚本
+
+```bash
+psql -U postgres -d ambed_db -f sql/init.sql
+```
+
+或使用数据库工具执行 `sql/init.sql` 中的SQL语句。
+
+---
 
 ## API接口
 
@@ -147,10 +204,16 @@ npm run dev
 
 - `POST /api/reservation-operation-logs/page` - 分页查询预约操作记录
 
+### 超期提醒接口
+
+- `POST /api/reminders/page` - 分页查询超期提醒记录
+
 ### 系统配置接口（单配置模式）
 
 - `GET /api/system-config` - 获取系统配置
 - `PUT /api/system-config` - 更新系统配置
+
+---
 
 ## 功能说明
 
@@ -159,7 +222,14 @@ npm run dev
 - 分页展示查询结果
 - 显示操作状态标签（成功/失败）
 
-### 2. 系统配置管理页面
+### 2. 超期提醒查询页面
+- 支持按预约ID、提醒类型、目标用户姓名、提醒状态、提醒时间范围等条件查询
+- 分页展示查询结果
+- 提醒类型标签：提前提醒（蓝色）、到时提醒（橙色）、超期提醒（红色）
+- 提醒状态标签：已提醒（绿色）、未提醒（灰色）
+- 显示完整的提醒消息内容
+
+### 3. 系统配置管理页面
 - **单配置模式**：系统只存在一份配置，ID固定为 `default-config`
 - **纵向表单展示**：采用表单布局，更直观清晰
 - **基础配置项**（看板相关）：

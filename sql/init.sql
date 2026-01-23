@@ -126,3 +126,63 @@ VALUES
     ('RES-005', 2, '修改预约', 1, 'user1', 'user1', '测试记录', '正常', NULL)
 ON CONFLICT DO NOTHING;
 
+-- ==========================================
+-- 5. 超期提醒表
+-- ==========================================
+
+DROP TABLE IF EXISTS public.reminder;
+
+CREATE TABLE public.reminder (
+    reminder_id varchar(50) NOT NULL,
+    reservation_id varchar(50) NOT NULL,
+    "type" varchar(50) NOT NULL,
+    message text NOT NULL,
+    target_user_id varchar(50) NOT NULL,
+    target_user_name varchar(100) NOT NULL,
+    remind_time timestamp NOT NULL,
+    reminded bool DEFAULT false NULL,
+    created_time timestamptz DEFAULT CURRENT_TIMESTAMP NULL,
+    updated_time timestamptz DEFAULT CURRENT_TIMESTAMP NULL,
+    CONSTRAINT reminder_pkey PRIMARY KEY (reminder_id)
+);
+
+-- 创建索引
+CREATE INDEX idx_reminder_remind_time ON public.reminder USING btree (remind_time);
+CREATE INDEX idx_reminder_reminded ON public.reminder USING btree (reminded);
+CREATE INDEX idx_reminder_reservation_id ON public.reminder USING btree (reservation_id);
+CREATE INDEX idx_reminder_target_user_id ON public.reminder USING btree (target_user_id);
+
+-- 表注释
+COMMENT ON TABLE public.reminder IS '超期提醒表';
+COMMENT ON COLUMN public.reminder.reminder_id IS '提醒ID（主键）';
+COMMENT ON COLUMN public.reminder.reservation_id IS '预约ID';
+COMMENT ON COLUMN public.reminder.type IS '提醒类型（提前提醒/到时提醒/超期提醒）';
+COMMENT ON COLUMN public.reminder.message IS '提醒消息内容';
+COMMENT ON COLUMN public.reminder.target_user_id IS '目标用户ID';
+COMMENT ON COLUMN public.reminder.target_user_name IS '目标用户姓名';
+COMMENT ON COLUMN public.reminder.remind_time IS '提醒时间';
+COMMENT ON COLUMN public.reminder.reminded IS '是否已提醒';
+COMMENT ON COLUMN public.reminder.created_time IS '创建时间';
+COMMENT ON COLUMN public.reminder.updated_time IS '更新时间';
+
+-- ==========================================
+-- 6. 插入提醒测试数据（可选）
+-- ==========================================
+
+INSERT INTO public.reminder (
+    reminder_id, reservation_id, "type", message,
+    target_user_id, target_user_name, remind_time, reminded
+)
+VALUES
+    ('REM-001', 'RES-001', '提前提醒', '您的预约还有30分钟，请准时到达',
+     'U001', '张三', '2025-01-22 09:30:00', true),
+    ('REM-002', 'RES-002', '到时提醒', '您的预约已到期，请及时处理',
+     'U002', '李四', '2025-01-22 10:00:00', true),
+    ('REM-003', 'RES-003', '超期提醒', '您的预约已超期，请尽快处理',
+     'U003', '王五', '2025-01-22 08:00:00', false),
+    ('REM-004', 'RES-004', '提前提醒', '您的预约还有15分钟，请做好准备',
+     'U001', '张三', '2025-01-22 11:45:00', false),
+    ('REM-005', 'RES-005', '超期提醒', '您的预约已超期，请尽快联系工作人员',
+     'U004', '赵六', '2025-01-22 07:00:00', false)
+ON CONFLICT DO NOTHING;
+

@@ -19,7 +19,7 @@ import org.springframework.web.bind.annotation.*;
  */
 @Tag(name = "预约操作记录", description = "预约操作记录查询接口")
 @RestController
-@RequestMapping("/reservation-operation-logs")
+@RequestMapping("/api/reservation-operation-logs")
 @RequiredArgsConstructor
 public class ReservationOperationLogController {
 

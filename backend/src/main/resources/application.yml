@@ -1,11 +1,21 @@
 server:
   port: 8080
   servlet:
-    context-path: /api
+    context-path: /
 
 spring:
   application:
     name: ambed-config
+
+  # 静态资源配置
+  web:
+    resources:
+      static-locations: classpath:/static/,classpath:/public/,file:src/main/resources/static/
+      cache:
+        period: 3600
+
+  mvc:
+    static-path-pattern: /**
 
   datasource:
     driver-class-name: org.postgresql.Driver
@@ -33,7 +43,7 @@ mybatis-plus:
 # SpringDoc配置
 springdoc:
   api-docs:
-    path: /v3/api-docs
+    path: /api-docs
   swagger-ui:
     path: /swagger-ui.html
     enabled: true

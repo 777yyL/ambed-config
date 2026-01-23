@@ -41,3 +41,19 @@ export const systemConfigApi = {
     })
   }
 }
+
+/**
+ * 超期提醒API
+ */
+export const reminderApi = {
+  /**
+   * 分页查询超期提醒记录
+   */
+  queryPage(data) {
+    return request({
+      url: '/reminders/page',
+      method: 'post',
+      data
+    })
+  }
+}

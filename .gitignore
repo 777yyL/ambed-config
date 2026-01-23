@@ -68,3 +68,6 @@ coverage/
 .eslintcache
 .stylelintcache
 .prettierrc cache
+
+# Backend static resources (copied from frontend dist)
+backend/src/main/resources/static/

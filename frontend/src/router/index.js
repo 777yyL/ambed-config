@@ -1,4 +1,4 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHashHistory } from 'vue-router'
 
 const routes = [
   {
@@ -13,6 +13,12 @@ const routes = [
         meta: { title: '预约操作记录查询' }
       },
       {
+        path: '/reminder-list',
+        name: 'ReminderList',
+        component: () => import('@/views/ReminderList.vue'),
+        meta: { title: '超期提醒查询' }
+      },
+      {
         path: '/system-config',
         name: 'SystemConfig',
         component: () => import('@/views/SystemConfig.vue'),
@@ -23,7 +29,7 @@ const routes = [
 ]
 
 const router = createRouter({
-  history: createWebHistory(),
+  history: createWebHashHistory(), // 使用Hash模式，避免与后端路由冲突
   routes
 })
 

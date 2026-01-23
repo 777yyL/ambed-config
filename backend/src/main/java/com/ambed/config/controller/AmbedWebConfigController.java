@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.*;
  */
 @Tag(name = "系统配置信息", description = "系统配置信息查询与更新接口（单配置模式）")
 @RestController
-@RequestMapping("/system-config")
+@RequestMapping("/api/system-config")
 @RequiredArgsConstructor
 public class AmbedWebConfigController {
 
